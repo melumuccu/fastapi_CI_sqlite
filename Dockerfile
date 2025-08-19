@@ -6,6 +6,7 @@ ENV PYTHONUNBUFFERED=1
 WORKDIR /app
 
 RUN pip install poetry
+RUN pip install uvicorn[standard]
 
 
 COPY pyproject.toml* poetry.lock* ./
