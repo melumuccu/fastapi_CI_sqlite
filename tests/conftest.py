@@ -4,11 +4,9 @@ from src.db import Base
 
 
 def override_session_factory():
-    TEST_DATABASE_URL = (
-        "postgresql://postgres-test:password@postgres-db-test:5432/postgres-test"
-    )
+    TEST_DATABASE_URL = "sqlite:///./tests/test.db"
     engine = create_engine(
-        url=TEST_DATABASE_URL, echo=False, pool_recycle=10, isolation_level="AUTOCOMMIT"
+        url=TEST_DATABASE_URL, echo=False, connect_args={"check_same_thread": False}
     )
     SessionLocal = sessionmaker(
         autocommit=False, autoflush=True, expire_on_commit=False, bind=engine
