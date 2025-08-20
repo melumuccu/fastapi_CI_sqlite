@@ -12,7 +12,7 @@ client = TestClient(app)
 
 app.dependency_overrides[session_factory] = override_session_factory
 
-class TestMyModule:
+class TestItem:
     
     # ========== Create系テスト ==========
     
@@ -120,9 +120,12 @@ class TestMyModule:
         ]
         response = client.post("/item_list", json=items_data)
         assert response.status_code == status.HTTP_422_UNPROCESSABLE_ENTITY
-    
-    
-    
+
+
+
+
+
+
     # ========== Read系テスト ==========
     @pytest.mark.dbinfo("item")
     def test_全アイテム取得_正常系(self):
@@ -218,7 +221,63 @@ class TestMyModule:
         response = client.get("/items/0")
         assert response.status_code == status.HTTP_404_NOT_FOUND
     
+
+
+
+
+
+    # ========== Update系テスト ==========
     
+    @pytest.mark.dbinfo("item")
+    def test_アイテム更新_正常系(self):
+        """アイテム更新の正常系テスト"""
+        # 1. テスト用のアイテムを作成
+        create_response = client.post("/items", json={"name": "更新前アイテム", "description": "更新前説明"})
+        assert create_response.status_code == status.HTTP_200_OK
+        created_item = create_response.json()
+        item_id = created_item["id"]
+
+        # 2. 作成したアイテムを更新
+        update_data = {"name": "更新後アイテム", "description": "更新後説明"}
+        response = client.put(f"/items/{item_id}", json=update_data)
+        
+        # 3. レスポンスの検証
+        assert response.status_code == status.HTTP_200_OK
+        response_data = response.json()
+        assert response_data["id"] == item_id
+        assert response_data["name"] == "更新後アイテム"
+        assert response_data["description"] == "更新後説明"
+        # updated_atがcreated_atより後であることを確認
+        assert response_data["updated_at"] > response_data["created_at"]
+
+        # 4. データベースの内容を検証
+        db_session = next(override_session_factory())
+        try:
+            updated_item_in_db = db_session.scalar(select(Item).where(Item.id == item_id))
+            assert updated_item_in_db is not None
+            assert updated_item_in_db.name == "更新後アイテム"
+            assert updated_item_in_db.description == "更新後説明"
+        finally:
+            db_session.close()
+
+    @pytest.mark.dbinfo("item")
+    def test_アイテム更新_異常系_存在しないID(self):
+        """存在しないIDのアイテムを更新しようとした場合のテスト"""
+        non_existent_id = 99999
+        update_data = {"name": "存在しないアイテム", "description": "存在しない説明"}
+        
+        response = client.put(f"/items/{non_existent_id}", json=update_data)
+        
+        assert response.status_code == status.HTTP_404_NOT_FOUND
+        response_data = response.json()
+        assert "detail" in response_data
+        assert response_data["detail"] == "Item not found"
+
+
+
+
+
+
     # ========== テストヘルパー関数 ==========
     
     @pytest.fixture(autouse=True)

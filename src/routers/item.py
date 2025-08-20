@@ -68,3 +68,20 @@ async def get_item(item_id: int, db: Session = Depends(session_factory)):
     if item is None:
         raise HTTPException(status_code=404, detail="Item not found")
     return item
+
+
+@router.put("/items/{item_id}", response_model=ItemOrm)
+async def update_item(item_id: int, item_data: ItemCreate, db: Session = Depends(session_factory)):
+    """
+    ID指定したItemを更新するエンドポイント
+    """
+    item = db.scalar(select(Item).where(Item.id == item_id))
+    if item is None:
+        raise HTTPException(status_code=404, detail="Item not found")
+    
+    item.name = item_data.name
+    item.description = item_data.description
+    db.commit()
+    db.refresh(item)
+    
+    return item
