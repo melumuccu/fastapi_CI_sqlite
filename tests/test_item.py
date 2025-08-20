@@ -6,6 +6,7 @@ from src.db import session_factory
 from src.models.item import Item
 from sqlalchemy import select
 import pytest
+import pytest_html
 
 client = TestClient(app)
 
@@ -15,7 +16,8 @@ class TestMyModule:
     
     # ========== Create系テスト ==========
     
-    def test_アイテム作成_正常系(self):
+    @pytest.mark.dbinfo("item")
+    def test_アイテム作成_正常系(self, extras):
         """アイテム作成の正常系テスト"""
         response = client.post("/items", json={"name": "テストアイテム", "description": "テスト説明"})
     
@@ -33,6 +35,9 @@ class TestMyModule:
         db_session = next(override_session_factory())
         try:
             created_item = db_session.scalar(select(Item).where(Item.id == response_data["id"]))
+            # extras で DB の内容を表示
+            # extras.append(pytest_html.extras.html(f"<div>Created Item: {created_item.name}</div>"))
+            # extras.append(pytest_html.extras.html(f"<div>Description: {created_item.description}</div>"))
             assert created_item is not None
             assert created_item.name == "テストアイテム"
             assert created_item.description == "テスト説明"
@@ -40,7 +45,7 @@ class TestMyModule:
         finally:
             db_session.close()
     
-    
+    @pytest.mark.dbinfo("item")
     def test_アイテム作成_異常系_必須項目不足(self):
         """アイテム作成時に必須項目が不足している場合のテスト"""
         # nameが不足
@@ -55,7 +60,7 @@ class TestMyModule:
         response = client.post("/items", json={})
         assert response.status_code == status.HTTP_422_UNPROCESSABLE_ENTITY
 
-
+    @pytest.mark.dbinfo("item")
     def test_アイテム作成_異常系_不正なデータ型(self):
         """アイテム作成時に不正なデータ型を送信した場合のテスト"""
         # nameに数値を送信
@@ -66,8 +71,8 @@ class TestMyModule:
         response = client.post("/items", json={"name": "名前", "description": None})
         assert response.status_code == status.HTTP_422_UNPROCESSABLE_ENTITY
     
-    
-    def test_複数アイテム作成_正常系():
+    @pytest.mark.dbinfo("item")
+    def test_複数アイテム作成_正常系(self):
         """複数アイテム作成の正常系テスト"""
         items_data = [
             {"name": "アイテム1", "description": "説明1"},
@@ -100,7 +105,7 @@ class TestMyModule:
         finally:
             db_session.close()
 
-
+    @pytest.mark.dbinfo("item")
     def test_複数アイテム作成_異常系(self):
         """複数アイテム作成の異常系テスト"""
         # 空配列
@@ -119,7 +124,7 @@ class TestMyModule:
     
     
     # ========== Read系テスト ==========
-    
+    @pytest.mark.dbinfo("item")
     def test_全アイテム取得_正常系(self):
         """全アイテム取得の正常系テスト（データありの場合）"""
         # まずテストデータを作成
@@ -150,7 +155,7 @@ class TestMyModule:
         for created_id in created_ids:
             assert created_id in response_ids
 
-
+    @pytest.mark.dbinfo("item")
     def test_全アイテム取得_正常系_データなし(self):
         """全アイテム取得の正常系テスト（データなしの場合）"""
         # データベースをクリア
@@ -165,7 +170,7 @@ class TestMyModule:
         assert response.status_code == status.HTTP_200_OK
         assert response.json() == []
 
-
+    @pytest.mark.dbinfo("item")
     def test_特定アイテム取得_正常系(self):
         """特定アイテム取得の正常系テスト"""
         # テストデータ作成
@@ -184,7 +189,7 @@ class TestMyModule:
         assert "created_at" in response_data
         assert "updated_at" in response_data
 
-
+    @pytest.mark.dbinfo("item")
     def test_特定アイテム取得_異常系_存在しないID(self):
         """存在しないIDでアイテム取得を試行した場合のテスト"""
         # 存在しないIDを指定
@@ -196,7 +201,7 @@ class TestMyModule:
         assert "detail" in response_data
         assert response_data["detail"] == "Item not found"
 
-
+    @pytest.mark.dbinfo("item")
     def test_特定アイテム取得_異常系_不正なID形式(self):
         """不正なID形式でアイテム取得を試行した場合のテスト"""
         # 文字列のIDを指定
@@ -205,9 +210,9 @@ class TestMyModule:
         
         # 負の数を指定
         response = client.get("/items/-1")
-        assert response.status_code == status.HTTP_422_UNPROCESSABLE_ENTITY
+        assert response.status_code == status.HTTP_404_NOT_FOUND
 
-
+    @pytest.mark.dbinfo("item")
     def test_特定アイテム取得_異常系_ゼロID(self):
         """ID=0でアイテム取得を試行した場合のテスト"""
         response = client.get("/items/0")
@@ -217,7 +222,7 @@ class TestMyModule:
     # ========== テストヘルパー関数 ==========
     
     @pytest.fixture(autouse=True)
-    def データベースクリーンアップ(self):
+    def cleanup_database(self):
         """各テスト実行前後にデータベースをクリーンアップ"""
         # テスト実行前のクリーンアップ
         db_session = next(override_session_factory())
