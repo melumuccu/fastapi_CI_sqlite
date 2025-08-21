@@ -1,52 +1,25 @@
 from starlette.testclient import TestClient
 from src.main import app
 from fastapi import status
-from tests.conftest import override_session_factory
-from src.db import session_factory
+from tests.conftest import override_session_factory, record_db_state_before_action
+from src.db import session_factory, Base
 from src.models.item import Item
-from sqlalchemy import select, inspect
+from sqlalchemy import select
 import pytest
-import copy
 
 client = TestClient(app)
 app.dependency_overrides[session_factory] = override_session_factory
 
-# ========== テストヘルパー関数 ==========
-
-def add_table_report(request, report_data: list[dict]):
-    """テストレポート用に、itemオブジェクトにDBの状態を記録するヘルパー。"""
-    copied_data = copy.deepcopy(report_data)
-    setattr(request.node, "_db_report_data", copied_data)
-
-def record_db_state_before_action(request, *models):
-    """
-    API実行前のDB状態を取得し、レポートに追加するヘルパー。
-    :param request: pytestのrequestフィクスチャ
-    :param models: 状態を記録したいSQLAlchemyモデルクラス（可変長引数）
-    """
-    report_data = []
-    db_session = next(override_session_factory())
-    try:
-        for model in models:
-            # inspectを使ってモデルが有効か確認
-            if not inspect(model, raiseerr=False):
-                continue
-            items = db_session.scalars(select(model)).all()
-            report_data.append({'model': model, 'before_table': items})
-    finally:
-        db_session.close()
-
-    if report_data:
-        add_table_report(request, report_data)
-
-# ==========共通フィクスチャ==========
+# ========== 共通フィクスチャ ==========
 
 @pytest.fixture(autouse=True)
 def clean_db():
-    """各テストの実行前にDBのItemテーブルをクリーンアップするフィクスチャ"""
+    """各テストの実行前に全テーブルをクリーンアップするフィクスチャ"""
     session = next(override_session_factory())
     try:
-        session.query(Item).delete()
+        # 全テーブルデータを削除
+        for tbl in Base.metadata.tables.values():
+            session.execute(tbl.delete())
         session.commit()
     finally:
         session.close()
@@ -54,18 +27,22 @@ def clean_db():
 # ========== テストクラス ==========
 
 class TestItem:
-    # ========== Create系テスト ==========
+    # --- Create系テスト ---
 
     def test_アイテム作成_正常系(self, request):
         """アイテム作成の正常系テスト"""
+        # API実行前のDB状態を記録
         record_db_state_before_action(request, Item)
 
+        # APIを実行
         response = client.post("/items", json={"name": "テストアイテム", "description": "テスト説明"})
 
+        # レスポンスの検証
         assert response.status_code == status.HTTP_200_OK
         response_data = response.json()
         assert response_data["name"] == "テストアイテム"
 
+        # DBの状態を検証
         db_session = next(override_session_factory())
         try:
             created_item = db_session.scalar(select(Item).where(Item.id == response_data["id"]))
@@ -126,7 +103,7 @@ class TestItem:
         response = client.post("/item_list", json=items_data)
         assert response.status_code == status.HTTP_422_UNPROCESSABLE_ENTITY
 
-    # ========== Read系テスト ==========
+    # --- Read系テスト ---
 
     def test_全アイテム取得_正常系(self, request):
         """全アイテム取得の正常系テスト（データありの場合）"""
@@ -172,7 +149,7 @@ class TestItem:
         assert response.json()["detail"] == "Item not found"
 
 
-    # ========== Update系テスト ==========
+    # --- Update系テスト ---
 
     def test_アイテム更新_正常系(self, request):
         """アイテム更新の正常系テスト"""
