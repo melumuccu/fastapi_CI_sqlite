@@ -191,9 +191,11 @@ def pytest_html_report_title(report):
 
 def pytest_html_results_table_header(cells):
     cells.insert(2, "<th>Description</th>")
+    cells.pop()  # 末尾の "Links" 列を削除
     # cells.insert(3, "<th>DB State (Before / After)</th>")
 
 def pytest_html_results_table_row(report, cells):
     cells.insert(2, f"<td>{report.description}</td>")
+    cells.pop()  # 末尾の "Links" 列を削除
     # db_html = getattr(report, "db_html", "<td></td>")
     # cells.insert(3, db_html)
