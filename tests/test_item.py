@@ -1,7 +1,7 @@
 from starlette.testclient import TestClient
 from src.main import app
 from fastapi import status
-from tests.conftest import override_session_factory, record_db_state_before_action
+from tests.conftest import override_session_factory, record_db_state_before_action, record_api_details
 from src.db import session_factory, Base
 from src.models.item import Item
 from sqlalchemy import select
@@ -33,9 +33,15 @@ class TestItem:
         """アイテム作成の正常系テスト"""
         # API実行前のDB状態を記録
         record_db_state_before_action(request, Item)
+        # APIリクエスト情報を準備
+        request = {
+            "url": "/items",
+            "json": {"name": "テストアイテム", "description": "テスト説明"}
+        }
+        response = client.post(**request)
 
-        # APIを実行
-        response = client.post("/items", json={"name": "テストアイテム", "description": "テスト説明"})
+        # APIのreq/resを記録
+        record_api_details(request, response)
 
         # レスポンスの検証
         assert response.status_code == status.HTTP_200_OK

@@ -2,6 +2,7 @@ from sqlalchemy import create_engine, select, inspect
 from sqlalchemy.orm import sessionmaker
 from src.db import Base
 import pytest
+import json
 import pytest_html
 import copy
 
@@ -47,6 +48,31 @@ def record_db_state_before_action(request, *models):
     if report_data:
         add_table_report(request, report_data)
 
+def record_api_details(request: dict, response):
+    """
+    APIのrequest/responseを標準出力にprintするヘルパー。
+    pytestがキャプチャしてレポートに含める。
+    :param request: APIリクエスト情報 (url, jsonなどを含む辞書)
+    :param response: APIレスポンスオブジェクト
+    """
+    print("\n--- API Request ---")
+    print(f"Method: {response.request.method}")
+    print(f"URL: {response.request.url}")
+    request_body = request.get("json")
+    if request_body:
+        print("Body:")
+        print(json.dumps(request_body, indent=2, ensure_ascii=False))
+
+    print("\n--- API Response ---")
+    print(f"Status Code: {response.status_code}")
+    try:
+        response_body = response.json()
+        print("Body:")
+        print(json.dumps(response_body, indent=2, ensure_ascii=False))
+    except json.JSONDecodeError:
+        print("Body:")
+        print(response.text)
+    print("--------------------")
 
 
 def add_table_report(request, report_data: list[dict]):
@@ -112,7 +138,7 @@ def pytest_runtest_makereport(item, call):
 
     extras = getattr(report, "extra", [])
 
-    db_html_parts = []
+    html_parts = []
 
     # MEMO: report.sections の代わりに、テストオブジェクトに直接格納したデータを参照する。
     # 格納処理は test_item.py にて #record_db_state_before_action -> #add_table_report で行なっている。
@@ -126,21 +152,21 @@ def pytest_runtest_makereport(item, call):
                 before_items = info['before_table']
 
                 # (Before) 受け取った Before テーブルデータをHTML化
-                db_html_parts.append(render_db_table(f"{model.__name__} (Before)", before_items, model))
+                html_parts.append(render_db_table(f"{model.__name__} (Before)", before_items, model))
 
                 # (After) テーブルからデータを取得してHTML化
                 db_session = next(override_session_factory())
                 try:
                     after_items = db_session.scalars(select(model)).all()
-                    db_html_parts.append(render_db_table(f"{model.__name__} (After)", after_items, model))
+                    html_parts.append(render_db_table(f"{model.__name__} (After)", after_items, model))
                 finally:
                     if db_session.is_active:
                         db_session.close()
 
         except Exception as e:
-            db_html_parts.append(f"<div style='color:red;'>DBレポート生成エラー: {e}</div>")
+            html_parts.append(f"<div style='color:red;'>DBレポート生成エラー: {e}</div>")
 
-    final_db_html = "".join(db_html_parts)
+    final_db_html = "".join(html_parts)
     if final_db_html:
         extras.append(pytest_html.extras.html(final_db_html))
 
