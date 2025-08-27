@@ -1,0 +1,3 @@
+.logwrapper {
+  max-height: none; /* log をスクロールするのダルいので上限を取り払う */
+}
