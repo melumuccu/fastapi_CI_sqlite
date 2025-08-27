@@ -85,39 +85,52 @@ def add_table_report(request, report_data: list[dict]):
 
 
 
-def render_db_table(title: str, items: list, model) -> str:
+def render_db_table(title: str, before_items: list, after_items: list, model) -> str:
     """
-    指定されたモデルのカラム情報を元に汎用的なHTMLテーブルを生成する
+    指定されたモデルのBefore/After状態を1つのHTMLテーブルで生成する
     """
-    if not items and not model:
-        return f"<div><b>{title}</b>: No data or model provided.</div>"
+    if not model:
+        return f"<div><b>{html.escape(title)}</b>: No model provided.</div>"
 
     # モデルのテーブル定義からヘッダーを取得
     headers = [c.name for c in model.__table__.columns]
+    col_count = len(headers)
 
-    html = f"""
-    <div><b>{title}</b>
-    <table border="1" style="border-collapse:collapse; margin-bottom:10px;">
-        <thead>
-            <tr>{''.join(f'<th>{h}</th>' for h in headers)}</tr>
-        </thead>
-        <tbody>
-    """
-    if not items:
-        html += f"<tr><td colspan='{len(headers)}'>No data available</td></tr>"
-    else:
+    def render_data_rows(items: list) -> str:
+        if not items:
+            return f"<tr><td colspan='{col_count}'>No data available</td></tr>"
+        rows_html = []
         for item in items:
-            html += "<tr>"
+            cells = []
             for header in headers:
-                # getattrで安全に値を取得
-                html += f"<td>{getattr(item, header, '')}</td>"
-            html += "</tr>"
-    html += """
-        </tbody>
-    </table>
-    </div>
+                value = getattr(item, header, "")
+                escaped_value = html.escape(str(value))
+                cells.append(f"<td>{escaped_value}</td>")
+            rows_html.append(f"<tr>{''.join(cells)}</tr>")
+        return "".join(rows_html)
+
+    before_rows_html = render_data_rows(before_items)
+    after_rows_html = render_data_rows(after_items)
+    escaped_headers_html = "".join(f"<th>{html.escape(h)}</th>" for h in headers)
+
+    table_html = f"""
+        <b class="title-text">{html.escape(title)}</b>
+        <div class="db-report-table-wrapper">
+            <table class="db-report-table">
+                <thead>
+                    <tr>{escaped_headers_html}</tr>
+                </thead>
+                <tbody>
+                    <tr class="state-header before-header"><td colspan="{col_count}">Before</td></tr>
+                    {before_rows_html}
+                    <tr class="state-header after-header"><td colspan="{col_count}">After</td></tr>
+                    {after_rows_html}
+                </tbody>
+            </table>
+        </div>
     """
-    return html
+    # textwrap.dedentでインデントを削除してHTMLを整形
+    return textwrap.dedent(table_html)
 
 
 
@@ -161,14 +174,17 @@ def pytest_runtest_makereport(item, call):
                 model = info['model']
                 before_items = info['before_table']
 
-                # (Before) 受け取った Before テーブルデータをHTML化
-                html_parts.append(render_db_table(f"{model.__name__} (Before)", before_items, model))
-
                 # (After) テーブルからデータを取得してHTML化
                 db_session = next(override_session_factory())
                 try:
                     after_items = db_session.scalars(select(model)).all()
-                    html_parts.append(render_db_table(f"{model.__name__} (After)", after_items, model))
+                    # before/afterのHTMLテーブルを生成
+                    html_parts.append(render_db_table(
+                        f"{model.__name__}",
+                        before_items,
+                        after_items,
+                        model
+                    ))
                 finally:
                     if db_session.is_active:
                         db_session.close()

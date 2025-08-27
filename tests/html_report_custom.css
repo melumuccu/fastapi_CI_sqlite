@@ -1,4 +1,5 @@
 #results-table {
+  color: rgb(40, 40, 40);
   width: 100%;
   max-width: 100dvw; /* 念のため残す */
   table-layout: fixed; /* レイアウト計算方法を変更 */
@@ -43,4 +44,49 @@ tr.collapsible {
 
 .logwrapper {
   max-height: none; /* log をスクロールするのダルいので上限を取り払う */
+}
+
+/**===================================
+  DB State (Before/After) Report Styles
+===================================*/
+
+.title-text {
+  font-size: 1.25rem;
+}
+.db-report-table-wrapper {
+  overflow-x: auto;
+  max-width: 100%;
+}
+.db-report-table {
+  border: 1px solid black;
+  border-collapse: collapse;
+  margin-bottom: 10px;
+  table-layout: fixed;
+  width: max-content;
+}
+.db-report-table th,
+.db-report-table td {
+  border: 1px solid black;
+  padding: 5px;
+  max-width: 40dvw;
+  word-wrap: break-word;
+  vertical-align: top;
+}
+.db-report-table thead th {
+  background-color: #f2f2f2;
+  font-weight: bold;
+}
+.db-report-table .state-header td {
+  font-weight: bold;
+  text-align: center;
+}
+.db-report-table .before-header td {
+  background-color: rgb(183, 183, 255);
+}
+.db-report-table .after-header td {
+  background-color: rgb(255, 235, 199);
+}
+.db-report-table .before-header,
+.db-report-table .after-header {
+  color: rgb(40, 40, 40);
 }
