@@ -1,3 +1,12 @@
+#results-table-head {
+  background-color: #274c5b;
+  color: #fff;
+}
+
+tr.collapsible {
+  background-color: #a7d9ef5e;
+}
+
 .logwrapper {
   max-height: none; /* log をスクロールするのダルいので上限を取り払う */
 }
