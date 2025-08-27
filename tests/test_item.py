@@ -34,14 +34,14 @@ class TestItem:
         # API実行前のDB状態を記録
         record_db_state_before_action(request, Item)
         # APIリクエスト情報を準備
-        request = {
+        api_request = {
             "url": "/items",
             "json": {"name": "テストアイテム", "description": "テスト説明"}
         }
-        response = client.post(**request)
+        response = client.post(**api_request)
 
         # APIのreq/resを記録
-        record_api_details(request, response)
+        record_api_details(api_request, response)
 
         # レスポンスの検証
         assert response.status_code == status.HTTP_200_OK
@@ -61,31 +61,43 @@ class TestItem:
         """アイテム作成時に必須項目が不足している場合のテスト"""
         record_db_state_before_action(request, Item)
 
-        response = client.post("/items", json={"description": "説明のみ"})
-        assert response.status_code == status.HTTP_422_UNPROCESSABLE_ENTITY
+        api_request_1 = {"url": "/items", "json": {"description": "説明のみ"}}
+        response_1 = client.post(**api_request_1)
+        record_api_details(api_request_1, response_1)
+        assert response_1.status_code == status.HTTP_422_UNPROCESSABLE_ENTITY
 
-        response = client.post("/items", json={"name": "名前のみ"})
-        assert response.status_code == status.HTTP_422_UNPROCESSABLE_ENTITY
+        api_request_2 = {"url": "/items", "json": {"name": "名前のみ"}}
+        response_2 = client.post(**api_request_2)
+        record_api_details(api_request_2, response_2)
+        assert response_2.status_code == status.HTTP_422_UNPROCESSABLE_ENTITY
 
     def test_アイテム作成_異常系_不正なデータ型(self, request):
         """アイテム作成時に不正なデータ型を送信した場合のテスト"""
         record_db_state_before_action(request, Item)
 
-        response = client.post("/items", json={"name": 123, "description": "説明"})
-        assert response.status_code == status.HTTP_422_UNPROCESSABLE_ENTITY
+        api_request_1 = {"url": "/items", "json": {"name": 123, "description": "説明"}}
+        response_1 = client.post(**api_request_1)
+        record_api_details(api_request_1, response_1)
+        assert response_1.status_code == status.HTTP_422_UNPROCESSABLE_ENTITY
 
-        response = client.post("/items", json={"name": "名前", "description": None})
-        assert response.status_code == status.HTTP_422_UNPROCESSABLE_ENTITY
+        api_request_2 = {"url": "/items", "json": {"name": "名前", "description": None}}
+        response_2 = client.post(**api_request_2)
+        record_api_details(api_request_2, response_2)
+        assert response_2.status_code == status.HTTP_422_UNPROCESSABLE_ENTITY
 
     def test_複数アイテム作成_正常系(self, request):
         """複数アイテム作成の正常系テスト"""
         record_db_state_before_action(request, Item)
 
-        items_data = [
-            {"name": "アイテム1", "description": "説明1"},
-            {"name": "アイテム2", "description": "説明2"},
-        ]
-        response = client.post("/item_list", json=items_data)
+        api_request = {
+            "url": "/item_list",
+            "json": [
+                {"name": "アイテム1", "description": "説明1"},
+                {"name": "アイテム2", "description": "説明2"},
+            ]
+        }
+        response = client.post(**api_request)
+        record_api_details(api_request, response)
 
         assert response.status_code == status.HTTP_200_OK
         response_data = response.json()
@@ -102,11 +114,15 @@ class TestItem:
         """複数アイテム作成の異常系テスト"""
         record_db_state_before_action(request, Item)
 
-        items_data = [
-            {"name": "正常アイテム", "description": "説明"},
-            {"name": None, "description": "不正アイテム"}
-        ]
-        response = client.post("/item_list", json=items_data)
+        api_request = {
+            "url": "/item_list",
+            "json": [
+                {"name": "正常アイテム", "description": "説明"},
+                {"name": None, "description": "不正アイテム"}
+            ]
+        }
+        response = client.post(**api_request)
+        record_api_details(api_request, response)
         assert response.status_code == status.HTTP_422_UNPROCESSABLE_ENTITY
 
     # --- Read系テスト ---
@@ -117,7 +133,14 @@ class TestItem:
         client.post("/items", json={"name": "取得テスト2", "description": "説明2"})
 
         record_db_state_before_action(request, Item)
-        response = client.get("/items")
+        # APIリクエスト情報を準備
+        api_request = {
+            "url": "/items"
+        }
+        response = client.get(**api_request)
+
+        # APIのreq/resを記録
+        record_api_details(api_request, response)
 
         assert response.status_code == status.HTTP_200_OK
         response_data = response.json()
@@ -126,7 +149,9 @@ class TestItem:
     def test_全アイテム取得_正常系_データなし(self, request):
         """全アイテム取得の正常系テスト（データなしの場合）"""
         record_db_state_before_action(request, Item)
-        response = client.get("/items")
+        api_request = {"url": "/items"}
+        response = client.get(**api_request)
+        record_api_details(api_request, response)
 
         assert response.status_code == status.HTTP_200_OK
         assert response.json() == []
@@ -137,7 +162,9 @@ class TestItem:
         item_id = create_response.json()["id"]
 
         record_db_state_before_action(request, Item)
-        response = client.get(f"/items/{item_id}")
+        api_request = {"url": f"/items/{item_id}"}
+        response = client.get(**api_request)
+        record_api_details(api_request, response)
 
         assert response.status_code == status.HTTP_200_OK
         response_data = response.json()
@@ -149,7 +176,9 @@ class TestItem:
         client.post("/items", json={"name": "ダミーデータ", "description": "他のアイテム"})
 
         record_db_state_before_action(request, Item)
-        response = client.get("/items/99999")
+        api_request = {"url": "/items/99999"}
+        response = client.get(**api_request)
+        record_api_details(api_request, response)
 
         assert response.status_code == status.HTTP_404_NOT_FOUND
         assert response.json()["detail"] == "Item not found"
@@ -163,8 +192,12 @@ class TestItem:
         item_id = create_response.json()["id"]
 
         record_db_state_before_action(request, Item)
-        update_data = {"name": "更新後", "description": "更新後"}
-        response = client.put(f"/items/{item_id}", json=update_data)
+        api_request = {
+            "url": f"/items/{item_id}",
+            "json": {"name": "更新後", "description": "更新後"}
+        }
+        response = client.put(**api_request)
+        record_api_details(api_request, response)
 
         assert response.status_code == status.HTTP_200_OK
         assert response.json()["name"] == "更新後"
@@ -182,8 +215,12 @@ class TestItem:
         client.post("/items", json={"name": "ダミーデータ", "description": "他のアイテム"})
 
         record_db_state_before_action(request, Item)
-        update_data = {"name": "存在しない", "description": "存在しない"}
-        response = client.put("/items/99999", json=update_data)
+        api_request = {
+            "url": "/items/99999",
+            "json": {"name": "存在しない", "description": "存在しない"}
+        }
+        response = client.put(**api_request)
+        record_api_details(api_request, response)
 
         assert response.status_code == status.HTTP_404_NOT_FOUND
         assert response.json()["detail"] == "Item not found"
