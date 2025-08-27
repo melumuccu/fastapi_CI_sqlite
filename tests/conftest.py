@@ -5,6 +5,8 @@ import pytest
 import json
 import pytest_html
 import copy
+import textwrap
+import html
 
 # ========== テスト共通ヘルパー関数 ==========
 def override_session_factory():
@@ -134,7 +136,15 @@ def pytest_runtest_makereport(item, call):
     report = outcome.get_result()
 
     # テストの説明を取得してレポートobjに格納 (これだけではレポートに追加されない。 `pytest_html_results_table_row` で取得し設定する必要がある。)
-    report.description = str(test_item.function.__doc__)
+    doc = test_item.function.__doc__
+    if doc:
+        # docstringのインデントを解除し、改行を<br>に変換
+        # <pre>タグで囲むことで、インデントや改行をそのままHTMLレポートに表示する
+        dedented_doc = textwrap.dedent(doc).strip()
+        escaped_doc = html.escape(dedented_doc)
+        report.description = f'<pre style="margin: 0; font-family: inherit; white-space: pre-wrap; word-wrap: break-word; pointer-events: none;">{escaped_doc}</pre>'
+    else:
+        report.description = ""
 
     extras = getattr(report, "extra", [])
 

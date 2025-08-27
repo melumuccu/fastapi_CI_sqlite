@@ -30,7 +30,13 @@ class TestItem:
     # --- Create系テスト ---
 
     def test_アイテム作成_正常系(self, request):
-        """アイテム作成の正常系テスト"""
+        """
+        アイテム作成の正常系テスト
+        OK条件:
+            1. レスポンスのステータスコードが200であること
+            2. レスポンスのJSONデータに新しいアイテムの情報が含まれていること
+            3. DBに新しいアイテムが正しく保存されていること
+        """
         # API実行前のDB状態を記録
         record_db_state_before_action(request, Item)
         # APIリクエスト情報を準備
