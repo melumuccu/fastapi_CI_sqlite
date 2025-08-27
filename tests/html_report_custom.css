@@ -1,6 +1,40 @@
+#results-table {
+  width: 100%;
+  max-width: 100dvw; /* 念のため残す */
+  table-layout: fixed; /* レイアウト計算方法を変更 */
+  border-collapse: collapse;
+}
+
 #results-table-head {
   background-color: #274c5b;
   color: #fff;
+
+  th:nth-child(1) {
+    /* 1列目: Result */
+    width: 60px;
+  }
+
+  th:nth-child(2) {
+    /* 2列目: Test */
+    width: 40%;
+  }
+
+  th:nth-child(3) {
+    /* 3列目: Description */
+    width: 60%;
+  }
+
+  th:nth-child(4) {
+    /* 4列目: Duration */
+    width: 60px;
+  }
+}
+
+#results-table th,
+#results-table td {
+  /* はみ出す長い単語を強制的に折り返す */
+  overflow-wrap: break-word;
+  word-break: break-all;
 }
 
 tr.collapsible {
