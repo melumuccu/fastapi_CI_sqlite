@@ -203,14 +203,17 @@ def pytest_runtest_makereport(item, call):
     report.extras = extras
 
 def pytest_html_report_title(report):
+    print("=== pytest_html_report_title ===")
     report.title = 'バックエンドテスト結果'
 
 def pytest_html_results_table_header(cells):
+    print("=== pytest_html_results_table_header ===")
     cells.insert(2, "<th>Description</th>")
     cells.pop()  # 末尾の "Links" 列を削除
     # cells.insert(3, "<th>DB State (Before / After)</th>")
 
 def pytest_html_results_table_row(report, cells):
+    print("=== pytest_html_results_table_row ===")
     cells.insert(2, f"<td>{report.description}</td>")
     cells.pop()  # 末尾の "Links" 列を削除
     # db_html = getattr(report, "db_html", "<td></td>")

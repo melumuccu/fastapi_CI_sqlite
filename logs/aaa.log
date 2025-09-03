@@ -1,0 +1,162 @@
+$ docker-compose exec app poetry run pytest --trace-config 
+PLUGIN registered: <_pytest.config.PytestPluginManager object at 0xffff9974afd0>
+PLUGIN registered: <_pytest.config.Config object at 0xffff99473890>
+PLUGIN registered: <module '_pytest.mark' from '/app/.venv/lib/python3.11/site-packages/_pytest/mark/__init__.py'>
+PLUGIN registered: <module '_pytest.main' from '/app/.venv/lib/python3.11/site-packages/_pytest/main.py'>
+PLUGIN registered: <module '_pytest.runner' from '/app/.venv/lib/python3.11/site-packages/_pytest/runner.py'>
+PLUGIN registered: <module '_pytest.fixtures' from '/app/.venv/lib/python3.11/site-packages/_pytest/fixtures.py'>
+PLUGIN registered: <module '_pytest.helpconfig' from '/app/.venv/lib/python3.11/site-packages/_pytest/helpconfig.py'>
+PLUGIN registered: <module '_pytest.python' from '/app/.venv/lib/python3.11/site-packages/_pytest/python.py'>
+PLUGIN registered: <module '_pytest.terminal' from '/app/.venv/lib/python3.11/site-packages/_pytest/terminal.py'>
+PLUGIN registered: <module '_pytest.debugging' from '/app/.venv/lib/python3.11/site-packages/_pytest/debugging.py'>
+PLUGIN registered: <module '_pytest.unittest' from '/app/.venv/lib/python3.11/site-packages/_pytest/unittest.py'>
+PLUGIN registered: <module '_pytest.capture' from '/app/.venv/lib/python3.11/site-packages/_pytest/capture.py'>
+PLUGIN registered: <module '_pytest.skipping' from '/app/.venv/lib/python3.11/site-packages/_pytest/skipping.py'>
+PLUGIN registered: <module '_pytest.legacypath' from '/app/.venv/lib/python3.11/site-packages/_pytest/legacypath.py'>
+PLUGIN registered: <module '_pytest.tmpdir' from '/app/.venv/lib/python3.11/site-packages/_pytest/tmpdir.py'>
+PLUGIN registered: <module '_pytest.monkeypatch' from '/app/.venv/lib/python3.11/site-packages/_pytest/monkeypatch.py'>
+PLUGIN registered: <module '_pytest.recwarn' from '/app/.venv/lib/python3.11/site-packages/_pytest/recwarn.py'>
+PLUGIN registered: <module '_pytest.pastebin' from '/app/.venv/lib/python3.11/site-packages/_pytest/pastebin.py'>
+PLUGIN registered: <module '_pytest.nose' from '/app/.venv/lib/python3.11/site-packages/_pytest/nose.py'>
+PLUGIN registered: <module '_pytest.assertion' from '/app/.venv/lib/python3.11/site-packages/_pytest/assertion/__init__.py'>
+PLUGIN registered: <module '_pytest.junitxml' from '/app/.venv/lib/python3.11/site-packages/_pytest/junitxml.py'>
+PLUGIN registered: <module '_pytest.doctest' from '/app/.venv/lib/python3.11/site-packages/_pytest/doctest.py'>
+PLUGIN registered: <module '_pytest.cacheprovider' from '/app/.venv/lib/python3.11/site-packages/_pytest/cacheprovider.py'>
+PLUGIN registered: <module '_pytest.freeze_support' from '/app/.venv/lib/python3.11/site-packages/_pytest/freeze_support.py'>
+PLUGIN registered: <module '_pytest.setuponly' from '/app/.venv/lib/python3.11/site-packages/_pytest/setuponly.py'>
+PLUGIN registered: <module '_pytest.setupplan' from '/app/.venv/lib/python3.11/site-packages/_pytest/setupplan.py'>
+PLUGIN registered: <module '_pytest.stepwise' from '/app/.venv/lib/python3.11/site-packages/_pytest/stepwise.py'>
+PLUGIN registered: <module '_pytest.warnings' from '/app/.venv/lib/python3.11/site-packages/_pytest/warnings.py'>
+PLUGIN registered: <module '_pytest.logging' from '/app/.venv/lib/python3.11/site-packages/_pytest/logging.py'>
+PLUGIN registered: <module '_pytest.reports' from '/app/.venv/lib/python3.11/site-packages/_pytest/reports.py'>
+PLUGIN registered: <module '_pytest.python_path' from '/app/.venv/lib/python3.11/site-packages/_pytest/python_path.py'>
+PLUGIN registered: <module '_pytest.unraisableexception' from '/app/.venv/lib/python3.11/site-packages/_pytest/unraisableexception.py'>
+PLUGIN registered: <module '_pytest.threadexception' from '/app/.venv/lib/python3.11/site-packages/_pytest/threadexception.py'>
+PLUGIN registered: <module '_pytest.faulthandler' from '/app/.venv/lib/python3.11/site-packages/_pytest/faulthandler.py'>
+PLUGIN registered: <module 'pytest_html.plugin' from '/app/.venv/lib/python3.11/site-packages/pytest_html/plugin.py'>
+PLUGIN registered: <module 'pytest_html.fixtures' from '/app/.venv/lib/python3.11/site-packages/pytest_html/fixtures.py'>
+PLUGIN registered: <module 'pytest_metadata.plugin' from '/app/.venv/lib/python3.11/site-packages/pytest_metadata/plugin.py'>
+PLUGIN registered: <module 'anyio.pytest_plugin' from '/app/.venv/lib/python3.11/site-packages/anyio/pytest_plugin.py'>
+PLUGIN registered: <CaptureManager _method='fd' _global_capturing=<MultiCapture out=<FDCapture 1 oldfd=5 _state='suspended' tmpfile=<_io.TextIOWrapper name="<_io.FileIO name=6 mode='rb+' closefd=True>" mode='r+' encoding='utf-8'>> err=<FDCapture 2 oldfd=7 _state='suspended' tmpfile=<_io.TextIOWrapper name="<_io.FileIO name=8 mode='rb+' closefd=True>" mode='r+' encoding='utf-8'>> in_=<FDCapture 0 oldfd=3 _state='started' tmpfile=<_io.TextIOWrapper name='/dev/null' mode='r' encoding='utf-8'>> _state='suspended' _in_suspended=False> _capture_fixture=None>
+PLUGIN registered: <module 'tests.conftest' from '/app/tests/conftest.py'>
+PLUGIN registered: <Session app exitstatus=<ExitCode.OK: 0> testsfailed=0 testscollected=0>
+PLUGIN registered: <_pytest.cacheprovider.LFPlugin object at 0xffff97b47bd0>
+PLUGIN registered: <_pytest.cacheprovider.NFPlugin object at 0xffff97b47490>
+PLUGIN registered: <pytest_html.selfcontained_report.SelfContainedReport object at 0xffff992fbb90>
+PLUGIN registered: <class '_pytest.legacypath.LegacyTmpdirPlugin'>
+PLUGIN registered: <_pytest.terminal.TerminalReporter object at 0xffff97b4e6d0>
+PLUGIN registered: <_pytest.logging.LoggingPlugin object at 0xffff98a5ac10>
+PLUGIN registered: <_pytest.fixtures.FixtureManager object at 0xffff97b44290>
+=== pytest_html_report_title ===
+=== pytest_html_results_table_header ===
+=========================================================== test session starts ===========================================================
+platform linux -- Python 3.11.4, pytest-7.4.4, pluggy-1.6.0 -- /app/.venv/bin/python
+using: pytest-7.4.4
+setuptools registered plugins:
+  pytest-html-4.1.1 at /app/.venv/lib/python3.11/site-packages/pytest_html/plugin.py
+  pytest-html-4.1.1 at /app/.venv/lib/python3.11/site-packages/pytest_html/fixtures.py
+  pytest-metadata-3.1.1 at /app/.venv/lib/python3.11/site-packages/pytest_metadata/plugin.py
+  anyio-3.7.1 at /app/.venv/lib/python3.11/site-packages/anyio/pytest_plugin.py
+active plugins:
+    281473256304592     : <_pytest.config.PytestPluginManager object at 0xffff9974afd0>
+    pytestconfig        : <_pytest.config.Config object at 0xffff99473890>
+    mark                : /app/.venv/lib/python3.11/site-packages/_pytest/mark/__init__.py
+    main                : /app/.venv/lib/python3.11/site-packages/_pytest/main.py
+    runner              : /app/.venv/lib/python3.11/site-packages/_pytest/runner.py
+    fixtures            : /app/.venv/lib/python3.11/site-packages/_pytest/fixtures.py
+    helpconfig          : /app/.venv/lib/python3.11/site-packages/_pytest/helpconfig.py
+    python              : /app/.venv/lib/python3.11/site-packages/_pytest/python.py
+    terminal            : /app/.venv/lib/python3.11/site-packages/_pytest/terminal.py
+    debugging           : /app/.venv/lib/python3.11/site-packages/_pytest/debugging.py
+    unittest            : /app/.venv/lib/python3.11/site-packages/_pytest/unittest.py
+    capture             : /app/.venv/lib/python3.11/site-packages/_pytest/capture.py
+    skipping            : /app/.venv/lib/python3.11/site-packages/_pytest/skipping.py
+    legacypath          : /app/.venv/lib/python3.11/site-packages/_pytest/legacypath.py
+    tmpdir              : /app/.venv/lib/python3.11/site-packages/_pytest/tmpdir.py
+    monkeypatch         : /app/.venv/lib/python3.11/site-packages/_pytest/monkeypatch.py
+    recwarn             : /app/.venv/lib/python3.11/site-packages/_pytest/recwarn.py
+    pastebin            : /app/.venv/lib/python3.11/site-packages/_pytest/pastebin.py
+    nose                : /app/.venv/lib/python3.11/site-packages/_pytest/nose.py
+    assertion           : /app/.venv/lib/python3.11/site-packages/_pytest/assertion/__init__.py
+    junitxml            : /app/.venv/lib/python3.11/site-packages/_pytest/junitxml.py
+    doctest             : /app/.venv/lib/python3.11/site-packages/_pytest/doctest.py
+    cacheprovider       : /app/.venv/lib/python3.11/site-packages/_pytest/cacheprovider.py
+    freeze_support      : /app/.venv/lib/python3.11/site-packages/_pytest/freeze_support.py
+    setuponly           : /app/.venv/lib/python3.11/site-packages/_pytest/setuponly.py
+    setupplan           : /app/.venv/lib/python3.11/site-packages/_pytest/setupplan.py
+    stepwise            : /app/.venv/lib/python3.11/site-packages/_pytest/stepwise.py
+    warnings            : /app/.venv/lib/python3.11/site-packages/_pytest/warnings.py
+    logging             : /app/.venv/lib/python3.11/site-packages/_pytest/logging.py
+    reports             : /app/.venv/lib/python3.11/site-packages/_pytest/reports.py
+    python_path         : /app/.venv/lib/python3.11/site-packages/_pytest/python_path.py
+    unraisableexception : /app/.venv/lib/python3.11/site-packages/_pytest/unraisableexception.py
+    threadexception     : /app/.venv/lib/python3.11/site-packages/_pytest/threadexception.py
+    faulthandler        : /app/.venv/lib/python3.11/site-packages/_pytest/faulthandler.py
+    html                : /app/.venv/lib/python3.11/site-packages/pytest_html/plugin.py
+    html_fixtures       : /app/.venv/lib/python3.11/site-packages/pytest_html/fixtures.py
+    metadata            : /app/.venv/lib/python3.11/site-packages/pytest_metadata/plugin.py
+    anyio               : /app/.venv/lib/python3.11/site-packages/anyio/pytest_plugin.py
+    capturemanager      : <CaptureManager _method='fd' _global_capturing=<MultiCapture out=<FDCapture 1 oldfd=5 _state='suspended' tmpfile=<_io.TextIOWrapper name="<_io.FileIO name=6 mode='rb+' closefd=True>" mode='r+' encoding='utf-8'>> err=<FDCapture 2 oldfd=7 _state='suspended' tmpfile=<_io.TextIOWrapper name="<_io.FileIO name=8 mode='rb+' closefd=True>" mode='r+' encoding='utf-8'>> in_=<FDCapture 0 oldfd=3 _state='started' tmpfile=<_io.TextIOWrapper name='/dev/null' mode='r' encoding='utf-8'>> _state='suspended' _in_suspended=False> _capture_fixture=None>
+    /app/tests/conftest.py: /app/tests/conftest.py
+    session             : <Session app exitstatus=<ExitCode.OK: 0> testsfailed=0 testscollected=0>
+    lfplugin            : <_pytest.cacheprovider.LFPlugin object at 0xffff97b47bd0>
+    nfplugin            : <_pytest.cacheprovider.NFPlugin object at 0xffff97b47490>
+    281473251785616     : <pytest_html.selfcontained_report.SelfContainedReport object at 0xffff992fbb90>
+    legacypath-tmpdir   : <class '_pytest.legacypath.LegacyTmpdirPlugin'>
+    terminalreporter    : <_pytest.terminal.TerminalReporter object at 0xffff97b4e6d0>
+    logging-plugin      : <_pytest.logging.LoggingPlugin object at 0xffff98a5ac10>
+    funcmanage          : <_pytest.fixtures.FixtureManager object at 0xffff97b44290>
+cachedir: .pytest_cache
+metadata: {'Python': '3.11.4', 'Platform': 'Linux-6.4.16-linuxkit-aarch64-with-glibc2.28', 'Packages': {'pytest': '7.4.4', 'pluggy': '1.6.0'}, 'Plugins': {'html': '4.1.1', 'metadata': '3.1.1', 'anyio': '3.7.1'}}
+rootdir: /app
+configfile: pytest.ini
+plugins: html-4.1.1, metadata-3.1.1, anyio-3.7.1
+collected 11 items                                                                                                                        
+
+tests/test_item.py::TestItem::test_アイテム作成_正常系 PASSED                                                                       [  9%]=== pytest_html_results_table_row ===
+=== pytest_html_results_table_row ===
+=== pytest_html_results_table_row ===
+
+tests/test_item.py::TestItem::test_アイテム作成_異常系_必須項目不足 PASSED                                                          [ 18%]=== pytest_html_results_table_row ===
+=== pytest_html_results_table_row ===
+=== pytest_html_results_table_row ===
+
+tests/test_item.py::TestItem::test_アイテム作成_異常系_不正なデータ型 PASSED                                                        [ 27%]=== pytest_html_results_table_row ===
+=== pytest_html_results_table_row ===
+=== pytest_html_results_table_row ===
+
+tests/test_item.py::TestItem::test_複数アイテム作成_正常系 PASSED                                                                   [ 36%]=== pytest_html_results_table_row ===
+=== pytest_html_results_table_row ===
+=== pytest_html_results_table_row ===
+
+tests/test_item.py::TestItem::test_複数アイテム作成_異常系 PASSED                                                                   [ 45%]=== pytest_html_results_table_row ===
+=== pytest_html_results_table_row ===
+=== pytest_html_results_table_row ===
+
+tests/test_item.py::TestItem::test_全アイテム取得_正常系 PASSED                                                                     [ 54%]=== pytest_html_results_table_row ===
+=== pytest_html_results_table_row ===
+=== pytest_html_results_table_row ===
+
+tests/test_item.py::TestItem::test_全アイテム取得_正常系_データなし PASSED                                                          [ 63%]=== pytest_html_results_table_row ===
+=== pytest_html_results_table_row ===
+=== pytest_html_results_table_row ===
+
+tests/test_item.py::TestItem::test_特定アイテム取得_正常系 PASSED                                                                   [ 72%]=== pytest_html_results_table_row ===
+=== pytest_html_results_table_row ===
+=== pytest_html_results_table_row ===
+
+tests/test_item.py::TestItem::test_特定アイテム取得_異常系_存在しないID PASSED                                                      [ 81%]=== pytest_html_results_table_row ===
+=== pytest_html_results_table_row ===
+=== pytest_html_results_table_row ===
+
+tests/test_item.py::TestItem::test_アイテム更新_正常系 PASSED                                                                       [ 90%]=== pytest_html_results_table_row ===
+=== pytest_html_results_table_row ===
+=== pytest_html_results_table_row ===
+
+tests/test_item.py::TestItem::test_アイテム更新_異常系_存在しないID PASSED                                                          [100%]=== pytest_html_results_table_row ===
+=== pytest_html_results_table_row ===
+=== pytest_html_results_table_row ===
+
+
+-------------------------------------- Generated html report: file:///app/tests/.reports/report.html --------------------------------------
+=========================================================== 11 passed in 0.43s ============================================================
